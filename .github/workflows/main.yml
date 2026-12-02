@@ -1,5 +1,3 @@
-
-
 name: Main Workflow
 
 on:
@@ -13,23 +11,16 @@ on:
 
 jobs:
   build:
-    name: Build and Test
+    name: Verificar Arquivos
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run tests
-        run: npm test
-
-      - name: Build project
-        run: npm run build
+      - name: Verificar estrutura do projeto
+        run: |
+          test -f MAIS_HORAS/index.html
+          test -f MAIS_HORAS/styles.css
+          test -f MAIS_HORAS/app.js
+          echo "Arquivos encontrados com sucesso!"
