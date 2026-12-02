@@ -2,466 +2,393 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>+ Horas — Controle de Extensão e Extracurricular</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>+Horas — Controle de Carga Horária Acadêmica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Link de Atalho para Teclado (Navegação Rápida) -->
+  <!-- Atalho de Acessibilidade para Teclado -->
   <a href="#main-content" class="skip-link" id="skip-to-main">Pular para o conteúdo principal</a>
 
-  <!-- Avisos Dinâmicos para Leitores de Tela -->
+  <!-- Região Dinâmica para Leitores de Tela -->
   <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Topbar Mobile (visível apenas em telas < 1024px) -->
-  <div class="mobile-topbar">
-    <button type="button" id="btn-menu-toggle" class="icon-btn-dark" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
-
-    <a href="#dashboard" class="mobile-brand" aria-label="+ Horas — Ir para o Painel">
-      <span class="brand-mark brand-mark-sm" aria-hidden="true">+</span>
+  <!-- Cabeçalho Mobile Discreto -->
+  <header class="mobile-header">
+    <a href="#inicio" class="brand" aria-label="+Horas — Ir para o Início">
+      <span class="brand-mark" aria-hidden="true">+</span>
       <span class="brand-name">Horas</span>
     </a>
+  </header>
 
-    <a href="#atividades" class="mobile-quick-cta" aria-label="Registrar nova atividade">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="12" y1="5" x2="12" y2="19"></line>
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-      </svg>
-      <span>Atividade</span>
-    </a>
-  </div>
-
-  <!-- Backdrop do Drawer Mobile -->
-  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
-
-  <div class="app-shell">
-    <!-- SIDEBAR LATERAL -->
-    <aside id="sidebar" class="sidebar" role="banner" aria-label="Barra lateral da aplicação">
-      <div class="sidebar-header">
-        <a href="#dashboard" class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-title">+ Horas</span>
-            <span class="brand-subtitle">Gestão Acadêmica</span>
-          </span>
+  <div class="app-layout">
+    <!-- BARRA LATERAL DISCRETA (DESKTOP) -->
+    <aside class="sidebar" aria-label="Menu lateral">
+      <div class="sidebar-brand">
+        <a href="#inicio" class="brand" aria-label="+Horas — Ir para o Início">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span class="brand-name">Horas</span>
         </a>
-
-        <button type="button" id="btn-menu-close" class="icon-btn-dark sidebar-close-btn" aria-label="Fechar menu de navegação">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
       </div>
 
       <nav class="sidebar-nav" aria-label="Navegação Principal">
-        <span class="nav-section-label">Menu</span>
         <ul>
           <li>
-            <a href="#dashboard" id="nav-dashboard" class="nav-link">
-              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
-                <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
-                <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
-                <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+            <a href="#inicio" id="nav-inicio" class="nav-item" data-route="#inicio">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
               </svg>
-              <span class="nav-label">Painel</span>
+              <span>Início</span>
             </a>
           </li>
           <li>
-            <a href="#atividades" id="nav-atividades" class="nav-link">
-              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#atividades" id="nav-atividades" class="nav-item" data-route="#atividades">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
                 <rect x="9" y="3" width="6" height="4" rx="1"></rect>
                 <line x1="9" y1="12" x2="15" y2="12"></line>
                 <line x1="9" y1="16" x2="13" y2="16"></line>
               </svg>
-              <span class="nav-label">Atividades</span>
-              <span id="nav-atividades-count" class="nav-badge" aria-label="Total de atividades registradas">0</span>
+              <span>Atividades</span>
+              <span id="nav-atividades-count" class="nav-count" aria-label="Quantidade de atividades">0</span>
             </a>
           </li>
           <li>
-            <a href="#cadastro" id="nav-cadastro" class="nav-link">
-              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#meu-curso" id="nav-meu-curso" class="nav-item" data-route="#meu-curso">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                 <path d="M6 12v5c0 2 2.5 3 6 3s6-1 6-3v-5"></path>
               </svg>
-              <span class="nav-label">Configurar Curso</span>
+              <span>Meu curso</span>
             </a>
           </li>
         </ul>
       </nav>
-
-      <div class="sidebar-footer">
-        <div id="sidebar-course-summary" class="course-summary-card" aria-live="polite">
-          <span class="course-summary-label">Curso Atual</span>
-          <strong id="sidebar-course-name" class="course-summary-name">Não configurado</strong>
-          <span id="sidebar-course-meta" class="course-summary-meta">Configure sua grade para começar</span>
-        </div>
-      </div>
     </aside>
 
-    <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+    <!-- CONTEÚDO PRINCIPAL -->
     <main id="main-content" class="main-content" tabindex="-1">
-      <div class="content-container">
+      <div class="container">
 
-        <!-- MÓDULO 1: CADASTRO E CONFIGURAÇÃO DO CURSO -->
-        <section id="view-cadastro" class="view-section" aria-labelledby="titulo-cadastro">
-          <div class="config-wrapper">
-            <header class="page-header">
+        <!-- ==============================================================
+             ÁREA A: INÍCIO — PAINEL PRINCIPAL SIMPLIFICADO
+             ============================================================== -->
+        <section id="view-inicio" class="view-section" aria-labelledby="titulo-inicio">
+          <header class="home-header">
+            <p id="saudacao-estudante" class="greeting">Olá!</p>
+            <h1 id="titulo-inicio" class="course-heading">Seu progresso acadêmico</h1>
+            <p id="info-curso-home" class="course-meta"></p>
+          </header>
+
+          <!-- Card Principal de Progresso -->
+          <div class="card hero-progress-card">
+            <div class="hero-progress-top">
               <div>
-                <span class="page-eyebrow">Configurações Acadêmicas</span>
-                <h1 id="titulo-cadastro" class="page-title">Configuração da Grade Curricular</h1>
-                <p class="page-subtitle">Defina os dados do seu curso e as metas de horas obrigatórias por período ou bloco.</p>
+                <p id="label-progresso-total" class="hero-label">Seu progresso acadêmico</p>
+                <p id="hero-horas-principais" class="hero-hours">0h de 0h concluídas</p>
               </div>
-            </header>
-
-            <div class="surface-card form-card">
-              <form id="form-cadastro">
-                <div class="form-section">
-                  <h2 class="form-section-title">Dados do Curso</h2>
-                  <div class="form-grid">
-                    <div class="form-group">
-                      <label for="curso-nome">Nome do Curso</label>
-                      <input type="text" id="curso-nome" required aria-required="true" placeholder="Ex: Ciência da Computação">
-                    </div>
-
-                    <div class="form-group">
-                      <label for="qtd-periodos">Quantidade de Períodos/Blocos</label>
-                      <input type="number" id="qtd-periodos" min="1" max="16" required aria-required="true" placeholder="Ex: 8">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-divider"></div>
-
-                <div class="form-section">
-                  <h2 class="form-section-title">Metas de Horas por Bloco</h2>
-                  <p class="form-section-hint">Informe a carga horária exigida em cada período para cada categoria.</p>
-
-                  <div class="form-grid">
-                    <div class="form-group goal-input-card goal-ext">
-                      <label for="meta-extensao">
-                        <span class="category-dot dot-ext" aria-hidden="true"></span>
-                        Meta de Extensão por Bloco (h)
-                      </label>
-                      <input type="number" id="meta-extensao" min="0" required aria-required="true" placeholder="Ex: 20">
-                    </div>
-
-                    <div class="form-group goal-input-card goal-extra">
-                      <label for="meta-extracurricular">
-                        <span class="category-dot dot-extra" aria-hidden="true"></span>
-                        Meta Extracurricular por Bloco (h)
-                      </label>
-                      <input type="number" id="meta-extracurricular" min="0" required aria-required="true" placeholder="Ex: 15">
-                    </div>
-                  </div>
-                </div>
-
-                <div id="config-preview-bar" class="config-preview-bar" hidden>
-                  <div class="config-preview-item">
-                    <span>Total Extensão</span>
-                    <strong id="preview-meta-ext">0h</strong>
-                  </div>
-                  <div class="config-preview-item">
-                    <span>Total Extracurricular</span>
-                    <strong id="preview-meta-extra">0h</strong>
-                  </div>
-                  <div class="config-preview-item config-preview-total">
-                    <span>Meta Total do Curso</span>
-                    <strong id="preview-meta-total">0h</strong>
-                  </div>
-                </div>
-
-                <div class="form-actions">
-                  <button type="submit" id="btn-salvar-config" class="btn btn-primary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                    <span>Salvar e Iniciar Controle</span>
-                  </button>
-                </div>
-              </form>
+              <span id="hero-percentual" class="hero-pct">0% concluído</span>
             </div>
+
+            <div class="progress-track progress-track-lg">
+              <div id="bar-progresso-total" class="progress-fill progress-fill-primary" role="progressbar" aria-labelledby="label-progresso-total" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+            </div>
+
+            <p id="texto-horas-restantes" class="remaining-summary"></p>
           </div>
-        </section>
 
-        <!-- MÓDULO 2: PAINEL / DASHBOARD DE PROGRESSO -->
-        <section id="view-dashboard" class="view-section" aria-labelledby="titulo-dashboard">
-          <header class="page-header page-header-row">
-            <div>
-              <span class="page-eyebrow">Visão Geral</span>
-              <h1 id="titulo-dashboard" class="page-title">Painel de Progresso</h1>
-              <p id="info-curso" class="page-subtitle"></p>
-            </div>
-            <a href="#atividades" class="btn btn-primary">
+          <!-- Dois Indicadores Principais: Extensão e Extracurricular -->
+          <div class="category-grid">
+            <article class="card category-card" role="region" aria-label="Horas de Extensão">
+              <div class="category-header">
+                <span class="category-title">
+                  <span class="dot dot-ext" aria-hidden="true"></span>
+                  Extensão
+                </span>
+                <span id="total-extensao-pct" class="category-pct category-pct-ext">0%</span>
+              </div>
+              <p id="total-extensao-hrs" class="category-hours">0h de 0h</p>
+              <div class="progress-track">
+                <div id="bar-extensao-total" class="progress-fill progress-fill-ext" role="progressbar" aria-label="Progresso de Extensão" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+              </div>
+            </article>
+
+            <article class="card category-card" role="region" aria-label="Horas Extracurriculares">
+              <div class="category-header">
+                <span class="category-title">
+                  <span class="dot dot-extra" aria-hidden="true"></span>
+                  Extracurricular
+                </span>
+                <span id="total-extra-pct" class="category-pct category-pct-extra">0%</span>
+              </div>
+              <p id="total-extra-hrs" class="category-hours">0h de 0h</p>
+              <div class="progress-track">
+                <div id="bar-extra-total" class="progress-fill progress-fill-extra" role="progressbar" aria-label="Progresso Extracurricular" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Ação Principal -->
+          <div class="home-cta">
+            <a href="#atividades" id="btn-home-add-atividade" class="btn btn-primary btn-lg">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
-              <span>Nova Atividade</span>
+              <span>Adicionar atividade</span>
             </a>
-          </header>
-
-          <!-- GRID DE INDICADORES (KPI CARDS) -->
-          <div class="kpi-grid">
-            <article class="kpi-card" aria-label="Progresso Geral do Curso">
-              <div class="kpi-top">
-                <span class="kpi-label">Progresso Geral</span>
-                <span class="kpi-icon kpi-icon-navy" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                  </svg>
-                </span>
-              </div>
-              <p class="kpi-value" id="kpi-geral-pct">0%</p>
-              <p class="kpi-sub" id="kpi-geral-sub">0h de 0h concluídas</p>
-              <div class="progress-track progress-track-sm">
-                <div id="kpi-geral-bar" class="progress-fill progress-fill-primary" style="width: 0%;"></div>
-              </div>
-            </article>
-
-            <article class="kpi-card kpi-card-ext" role="region" aria-label="Total de Horas de Extensão">
-              <div class="kpi-top">
-                <span class="kpi-label">Extensão</span>
-                <span class="kpi-icon kpi-icon-ext" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                </span>
-              </div>
-              <p class="kpi-value" id="total-extensao-hrs">0h / 0h</p>
-              <p class="kpi-sub kpi-sub-ext" id="total-extensao-pct">0% Concluído</p>
-              <div class="progress-track progress-track-sm">
-                <div id="bar-extensao-total" class="progress-fill progress-fill-ext" style="width: 0%;"></div>
-              </div>
-            </article>
-
-            <article class="kpi-card kpi-card-extra" role="region" aria-label="Total de Horas Extracurriculares">
-              <div class="kpi-top">
-                <span class="kpi-label">Extracurricular</span>
-                <span class="kpi-icon kpi-icon-extra" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                  </svg>
-                </span>
-              </div>
-              <p class="kpi-value" id="total-extra-hrs">0h / 0h</p>
-              <p class="kpi-sub kpi-sub-extra" id="total-extra-pct">0% Concluído</p>
-              <div class="progress-track progress-track-sm">
-                <div id="bar-extra-total" class="progress-fill progress-fill-extra" style="width: 0%;"></div>
-              </div>
-            </article>
-
-            <article class="kpi-card" aria-label="Horas Restantes">
-              <div class="kpi-top">
-                <span class="kpi-label">Horas Restantes</span>
-                <span class="kpi-icon kpi-icon-neutral" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <p class="kpi-value" id="total-restantes-hrs">0h</p>
-              <p class="kpi-sub" id="total-restantes-sub">Para concluir a meta</p>
-              <div class="kpi-footnote" id="total-atividades-kpi">0 atividades registradas</div>
-            </article>
-          </div>
-
-          <!-- CARD DE PROGRESSO GERAL DETALHADO -->
-          <div class="surface-card progress-overview-card">
-            <div class="overview-header">
-              <div>
-                <h2 id="label-progresso-total" class="section-card-title">Progresso Total Geral do Curso</h2>
-                <p id="percentual-texto" class="overview-summary"></p>
-              </div>
-              <span id="badge-status-geral" class="status-pill status-neutral">Em andamento</span>
-            </div>
-
-            <div class="progress-track progress-track-lg">
-              <div id="bar-progresso-total" class="progress-fill progress-fill-success" role="progressbar" aria-labelledby="label-progresso-total" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
-            </div>
-
-            <div class="overview-legend">
-              <span class="legend-item">
-                <span class="category-dot dot-ext" aria-hidden="true"></span>
-                <span>Extensão: <strong id="legend-ext-hrs">0h</strong></span>
-              </span>
-              <span class="legend-item">
-                <span class="category-dot dot-extra" aria-hidden="true"></span>
-                <span>Extracurricular: <strong id="legend-extra-hrs">0h</strong></span>
-              </span>
-            </div>
-          </div>
-
-          <!-- RESUMO DETALHADO POR PERÍODO / BLOCO -->
-          <div class="blocks-section">
-            <div class="section-heading-row">
-              <div>
-                <h2 class="section-heading">Progresso por Período / Bloco</h2>
-                <p class="section-subheading">Acompanhe separadamente as metas de Extensão e Extracurricular em cada etapa.</p>
-              </div>
-              <span id="badge-qtd-blocos" class="count-pill">0 blocos</span>
-            </div>
-
-            <div id="resumo-blocos" class="blocks-grid"></div>
           </div>
         </section>
 
-        <!-- MÓDULO 3: REGISTRO DE ATIVIDADES E COMPROVANTES -->
-        <section id="view-atividades" class="view-section" aria-labelledby="titulo-pagina-atividades">
-          <header class="page-header">
-            <div>
-              <span class="page-eyebrow">Registros e Comprovantes</span>
-              <h1 id="titulo-pagina-atividades" class="page-title">Atividades Acadêmicas</h1>
-              <p class="page-subtitle">Cadastre projetos de extensão, atividades extracurriculares e gerencie seus certificados.</p>
-            </div>
+        <!-- ==============================================================
+             ÁREA B: ATIVIDADES — REGISTRO E CONSULTA
+             ============================================================== -->
+        <section id="view-atividades" class="view-section" aria-labelledby="titulo-atividades">
+          <header class="section-header">
+            <h1 id="titulo-atividades" class="page-title">Atividades</h1>
+            <p class="page-subtitle">Registre atividades realizadas e mantenha seus certificados organizados.</p>
           </header>
 
-          <!-- FORMULÁRIO DE ATIVIDADES -->
-          <div id="card-form-atividade" class="surface-card form-card">
-            <div class="card-header-row">
-              <h2 id="titulo-form-atividade" class="section-card-title">Registrar Atividade ou Projeto</h2>
-              <span id="badge-modo-edicao" class="status-pill status-progress" hidden>Modo de edição</span>
+          <!-- Formulário de Registro / Edição -->
+          <div id="card-form-atividade" class="card form-card">
+            <div class="card-top-row">
+              <h2 id="titulo-form-atividade" class="card-title">Nova atividade</h2>
+              <span id="badge-modo-edicao" class="pill pill-blue" hidden>Editando</span>
             </div>
 
             <form id="form-atividade">
               <input type="hidden" id="atividade-id-edit">
 
               <div class="form-grid">
+                <div class="form-group form-group-full">
+                  <label for="nome-atividade">Nome da atividade</label>
+                  <input type="text" id="nome-atividade" required aria-required="true" placeholder="Ex: Monitoria de Algoritmos">
+                </div>
+
                 <div class="form-group">
-                  <label for="tipo-atividade">Tipo de Atividade</label>
+                  <label for="tipo-atividade">Categoria</label>
                   <select id="tipo-atividade" required>
-                    <option value="extensao">Projeto de Extensão</option>
-                    <option value="extracurricular">Atividade Extracurricular</option>
+                    <option value="extensao">Extensão</option>
+                    <option value="extracurricular">Extracurricular</option>
                   </select>
                 </div>
 
                 <div class="form-group">
-                  <label for="bloco-atividade">Período/Bloco Correspondente</label>
+                  <label for="bloco-atividade">Período ou bloco</label>
                   <select id="bloco-atividade" required></select>
                 </div>
 
                 <div class="form-group">
-                  <label for="nome-atividade">Nome do Projeto/Atividade</label>
-                  <input type="text" id="nome-atividade" required placeholder="Ex: Monitoria de Algoritmos">
+                  <label for="horas-atividade">Quantidade de horas</label>
+                  <input type="number" id="horas-atividade" min="1" step="any" required aria-required="true" placeholder="Ex: 10">
                 </div>
 
                 <div class="form-group">
-                  <label for="horas-atividade">Quantidade de Horas Acumuladas</label>
-                  <input type="number" id="horas-atividade" min="1" required placeholder="Ex: 10">
+                  <label for="data-atividade">Data de realização <span class="label-optional">(opcional)</span></label>
+                  <input type="date" id="data-atividade">
                 </div>
               </div>
 
-              <!-- UPLOAD DE CERTIFICADO ESTILIZADO -->
-              <div class="form-group upload-group">
-                <label for="comprovante-file">Certificado / Comprovante (Imagem ou PDF)</label>
+              <!-- Anexo de Certificado -->
+              <div class="form-group upload-field">
+                <label for="comprovante-file">Certificado <span class="label-optional">(PDF ou imagem, opcional)</span></label>
                 <div id="file-dropzone" class="file-dropzone">
                   <input type="file" id="comprovante-file" class="file-input-hidden" accept="image/*,.pdf">
-                  <div class="dropzone-content">
-                    <span class="dropzone-icon" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="17 8 12 3 7 8"></polyline>
-                        <line x1="12" y1="3" x2="12" y2="15"></line>
-                      </svg>
-                    </span>
-                    <div class="dropzone-text">
-                      <span class="dropzone-primary">Clique para selecionar ou arraste o arquivo aqui</span>
-                      <span class="dropzone-hint">Formatos aceitos: PDF, PNG, JPG, WEBP</span>
-                    </div>
+                  <div class="dropzone-inner">
+                    <svg class="dropzone-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span class="dropzone-label">Selecionar ou arrastar arquivo</span>
                   </div>
                 </div>
-                <div id="arquivo-atual-info" class="file-status-info" aria-live="polite"></div>
+                <div id="arquivo-atual-info" class="file-status" aria-live="polite"></div>
               </div>
 
               <div class="form-actions">
-                <button type="submit" id="btn-salvar-atividade" class="btn btn-primary">Cadastrar Atividade</button>
-                <button type="button" id="btn-cancelar-edicao" class="btn btn-secondary" style="display: none;">Cancelar Edição</button>
+                <button type="submit" id="btn-salvar-atividade" class="btn btn-primary">Adicionar atividade</button>
+                <button type="button" id="btn-cancelar-edicao" class="btn btn-ghost" hidden>Cancelar edição</button>
               </div>
             </form>
           </div>
 
-          <!-- HISTÓRICO / TABELA DE ATIVIDADES -->
-          <div class="surface-card table-card">
-            <div class="card-header-row table-card-header">
-              <div>
-                <h2 class="section-card-title">Histórico de Atividades Cadastradas</h2>
-                <p class="table-card-subtitle">Visualize, baixe comprovantes ou edite seus registros.</p>
-              </div>
-              <span id="atividades-total-badge" class="count-pill">0 atividades</span>
+          <!-- Lista de Atividades Cadastradas -->
+          <div class="activities-list-section">
+            <div class="list-header">
+              <h2 class="list-title">Atividades registradas</h2>
+              <span id="atividades-total-badge" class="pill pill-neutral">0</span>
             </div>
 
-            <div class="table-wrapper">
-              <table class="data-table" aria-label="Tabela de Atividades e Certificados Registrados">
-                <thead>
-                  <tr>
-                    <th scope="col">Bloco</th>
-                    <th scope="col">Tipo</th>
-                    <th scope="col">Atividade</th>
-                    <th scope="col">Horas</th>
-                    <th scope="col">Certificado</th>
-                    <th scope="col" class="col-actions">Ações</th>
-                  </tr>
-                </thead>
-                <tbody id="tabela-corpo"></tbody>
-              </table>
-            </div>
+            <div id="lista-atividades" class="activities-list" role="list" aria-label="Lista de atividades registradas"></div>
           </div>
+        </section>
+
+        <!-- ==============================================================
+             ÁREA C: MEU CURSO — CONFIGURAÇÕES E DISTRIBUIÇÃO POR PERÍODO
+             ============================================================== -->
+        <section id="view-meu-curso" class="view-section" aria-labelledby="titulo-meu-curso">
+          <header class="section-header">
+            <h1 id="titulo-meu-curso" class="page-title">Meu curso</h1>
+            <p id="subtitulo-meu-curso" class="page-subtitle">Configure as informações e metas de horas do seu curso.</p>
+          </header>
+
+          <div class="card form-card">
+            <form id="form-cadastro">
+              <div class="form-grid">
+                <div class="form-group form-group-full">
+                  <label for="curso-nome">Nome do curso</label>
+                  <input type="text" id="curso-nome" required aria-required="true" placeholder="Ex: Sistemas para Internet">
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="curso-instituicao">Instituição de ensino <span class="label-optional">(opcional)</span></label>
+                  <input type="text" id="curso-instituicao" placeholder="Ex: Instituto Federal">
+                </div>
+
+                <div class="form-group">
+                  <label for="carga-horaria-curso">Carga horária total do curso (h) <span class="label-optional">(opcional)</span></label>
+                  <input type="number" id="carga-horaria-curso" min="0" placeholder="Ex: 2400">
+                </div>
+
+                <div class="form-group">
+                  <label for="qtd-periodos">Quantidade de períodos ou blocos</label>
+                  <input type="number" id="qtd-periodos" min="1" max="16" required aria-required="true" placeholder="Ex: 10">
+                </div>
+
+                <div class="form-group">
+                  <label for="meta-extensao-total">
+                    <span class="dot dot-ext" aria-hidden="true"></span>
+                    Meta total de extensão (h)
+                  </label>
+                  <input type="number" id="meta-extensao-total" min="0" required aria-required="true" placeholder="Ex: 200">
+                </div>
+
+                <div class="form-group">
+                  <label for="meta-extracurricular-total">
+                    <span class="dot dot-extra" aria-hidden="true"></span>
+                    Meta total extracurricular (h)
+                  </label>
+                  <input type="number" id="meta-extracurricular-total" min="0" required aria-required="true" placeholder="Ex: 40">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-salvar-config" class="btn btn-primary">Salvar configurações</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Seção Secundária Expansível: Distribuição das horas por período -->
+          <details id="detalhes-distribuicao" class="card distribution-details" hidden>
+            <summary class="distribution-summary">
+              <div class="distribution-summary-text">
+                <span class="distribution-title">Distribuição das horas por período</span>
+                <span id="distribuicao-resumo-curto" class="distribution-hint">Consulte as metas sugeridas e o progresso em cada bloco</span>
+              </div>
+              <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+
+            <div class="distribution-body">
+              <div class="per-period-averages">
+                <div class="average-item">
+                  <span class="average-label">
+                    <span class="dot dot-ext" aria-hidden="true"></span>
+                    Extensão por período
+                  </span>
+                  <strong id="media-ext-periodo" class="average-value">0h</strong>
+                </div>
+                <div class="average-item">
+                  <span class="average-label">
+                    <span class="dot dot-extra" aria-hidden="true"></span>
+                    Extracurricular por período
+                  </span>
+                  <strong id="media-extra-periodo" class="average-value">0h</strong>
+                </div>
+              </div>
+
+              <div id="resumo-blocos" class="periods-list"></div>
+            </div>
+          </details>
         </section>
 
       </div>
     </main>
   </div>
 
-  <!-- MODAL DE VISUALIZAÇÃO DE CERTIFICADO -->
-  <dialog id="modal-certificado" class="cert-modal" aria-labelledby="modal-cert-titulo">
-    <div class="cert-modal-header">
-      <div class="cert-modal-title-group">
-        <span class="cert-modal-badge" id="modal-cert-tipo">DOC</span>
-        <div>
-          <h2 id="modal-cert-titulo" class="cert-modal-title">Visualizar Certificado</h2>
-          <p id="modal-cert-arquivo" class="cert-modal-filename"></p>
-        </div>
+  <!-- NAVEGAÇÃO INFERIOR (CELULAR E TABLET ESTREITO) -->
+  <nav class="bottom-nav" aria-label="Navegação Principal Mobile">
+    <a href="#inicio" class="bottom-nav-item" data-route="#inicio">
+      <svg class="nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="#atividades" class="bottom-nav-item" data-route="#atividades">
+      <svg class="nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+        <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+        <line x1="9" y1="12" x2="15" y2="12"></line>
+        <line x1="9" y1="16" x2="13" y2="16"></line>
+      </svg>
+      <span>Atividades</span>
+    </a>
+    <a href="#meu-curso" class="bottom-nav-item" data-route="#meu-curso">
+      <svg class="nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+        <path d="M6 12v5c0 2 2.5 3 6 3s6-1 6-3v-5"></path>
+      </svg>
+      <span>Meu curso</span>
+    </a>
+  </nav>
+
+  <!-- MODAL DE VISUALIZAÇÃO DE ATIVIDADE E CERTIFICADO -->
+  <dialog id="modal-atividade" class="detail-modal" aria-labelledby="modal-atv-titulo">
+    <div class="detail-modal-header">
+      <div class="detail-modal-heading">
+        <span id="modal-atv-categoria" class="pill pill-green">Extensão</span>
+        <h2 id="modal-atv-titulo" class="detail-modal-title">Detalhes da atividade</h2>
       </div>
-      <div class="cert-modal-actions">
-        <a id="modal-cert-download" class="btn btn-primary btn-sm" href="#" download>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Baixar</span>
-        </a>
-        <button type="button" id="btn-fechar-modal" class="btn-icon-close" aria-label="Fechar visualização do certificado">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+      <button type="button" id="btn-fechar-modal" class="icon-btn" aria-label="Fechar detalhes da atividade">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
-    <div id="modal-cert-body" class="cert-modal-body"></div>
+
+    <div class="detail-modal-content">
+      <dl class="detail-meta-grid">
+        <div class="detail-meta-item">
+          <dt>Horas</dt>
+          <dd id="modal-atv-horas">0h</dd>
+        </div>
+        <div class="detail-meta-item">
+          <dt>Período / Bloco</dt>
+          <dd id="modal-atv-bloco">1º período</dd>
+        </div>
+        <div class="detail-meta-item">
+          <dt>Data de realização</dt>
+          <dd id="modal-atv-data">Não informada</dd>
+        </div>
+      </dl>
+
+      <div id="modal-cert-section" class="modal-cert-section">
+        <div class="modal-cert-bar">
+          <span id="modal-cert-nome" class="modal-cert-filename">Certificado</span>
+          <a id="modal-cert-download" class="btn btn-secondary btn-sm" href="#" download>Baixar certificado</a>
+        </div>
+        <div id="modal-cert-preview" class="modal-cert-preview"></div>
+      </div>
+
+      <p id="modal-sem-cert" class="modal-no-cert" hidden>Nenhum certificado anexado a esta atividade.</p>
+    </div>
   </dialog>
 
   <script src="app.js"></script>
