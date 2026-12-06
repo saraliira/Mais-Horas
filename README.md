@@ -1,4 +1,4 @@
-+ Horas — Controle de Extensão e Extracurricular
++HORAS — Controle de Extensão e Extracurricular
 
 O + Horas é uma aplicação web desenvolvida para auxiliar estudantes no gerenciamento e acompanhamento das horas de atividades de extensão e extracurriculares exigidas pela instituição de ensino durante a graduação.
 
