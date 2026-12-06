@@ -133,3 +133,5 @@ Envie um Pull Request.
 Este projeto ainda não possui uma licença de distribuição definida.
 
 + Horas — Organize suas atividades, acompanhe suas conquistas e tenha mais controle sobre sua jornada acadêmica! 🎓
+
+  O projeto Mais Horas, foi desenvolvido com o objetivo de fazer os alunos, organizarem suas atividades extracurriculares, como projetos de extensão palestras e cursos complematares.
