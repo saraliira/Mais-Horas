@@ -138,3 +138,4 @@ O projeto Mais Horas, foi desenvolvido com o objetivo de fazer os alunos, organi
 Na plataforma, eles vão acompanhar o andamento das suas atividades de extensão e anexar os certificados.
 
 Projeto em constante evolução.
+
